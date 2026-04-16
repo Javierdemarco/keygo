@@ -4,14 +4,20 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 )
 
-func filterRows(rows []Row, query string) []Row {
-	return FilterRows(rows, query)
-}
-
+// Init implements the tea.Model interface.
+// Returns nil as there are no background tasks to run on startup.
 func (m Model) Init() tea.Cmd {
 	return nil
 }
 
+// Update handles user input and updates the model state.
+// Implements the tea.Model interface.
+//
+// Supported key bindings:
+//   - up/down: Navigate through apps or shortcuts
+//   - enter: Open an app to view its shortcuts
+//   - esc: Go back from shortcuts view or quit the application
+//   - ctrl+c: Quit the application
 func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
 	case tea.KeyMsg:

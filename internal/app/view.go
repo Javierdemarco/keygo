@@ -7,6 +7,12 @@ import (
 	"github.com/charmbracelet/lipgloss"
 )
 
+// View renders the TUI based on the current model state.
+// Implements the tea.Model interface.
+//
+// Displays two levels:
+//   - Level 1: List of applications (when InApp is false)
+//   - Level 2: Shortcuts for selected app (when InApp is true)
 func (m Model) View() string {
 	var b strings.Builder
 
@@ -49,19 +55,22 @@ func (m Model) View() string {
 	return b.String()
 }
 
-func padCols() string {
-	return padRight("APP", AppWidth) + "  " +
-		padRight("SHORTCUT", KeysWidth) + "  " +
-		padRight("DESCRIPTION", ActionWidth)
+// PadCols returns the column headers for table display (APP, SHORTCUT, DESCRIPTION).
+func PadCols() string {
+	return PadRight("APP", AppWidth) + "  " +
+		PadRight("SHORTCUT", KeysWidth) + "  " +
+		PadRight("DESCRIPTION", ActionWidth)
 }
 
-func separator() string {
+// Separator returns a visual separator line for table display.
+func Separator() string {
 	return lipgloss.NewStyle().
 		Foreground(lipgloss.Color("240")).
-		Render(padRight("", AppWidth+KeysWidth+ActionWidth+4))
+		Render(PadRight("", AppWidth+KeysWidth+ActionWidth+4))
 }
 
-func renderRow(row Row, selected bool) string {
+// RenderRow renders a single row with optional selection highlighting.
+func RenderRow(row Row, selected bool) string {
 	cursor := " "
 	style := lipgloss.NewStyle()
 
@@ -71,7 +80,7 @@ func renderRow(row Row, selected bool) string {
 	}
 
 	return cursor + " " +
-		style.Render(padRight(row.App, AppWidth)) + "  " +
-		style.Render(padRight(row.Keys, KeysWidth)) + "  " +
-		style.Render(padRight(truncate(row.Action, ActionWidth), ActionWidth)) + "\n"
+		style.Render(PadRight(row.App, AppWidth)) + "  " +
+		style.Render(PadRight(row.Keys, KeysWidth)) + "  " +
+		style.Render(PadRight(Truncate(row.Action, ActionWidth), ActionWidth)) + "\n"
 }

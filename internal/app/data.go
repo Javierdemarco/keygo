@@ -8,6 +8,8 @@ import (
 	"github.com/sahilm/fuzzy"
 )
 
+// FilterRows filters shortcuts using fuzzy search on the combined Text field.
+// Returns all rows if query is empty.
 func FilterRows(rows []Row, query string) []Row {
 	if query == "" {
 		return rows
@@ -28,6 +30,13 @@ func FilterRows(rows []Row, query string) []Row {
 	return result
 }
 
+// LoadCheatDir reads all .cheat files from a directory and returns them as AppGroups.
+// Each .cheat file becomes one AppGroup with the filename (minus .cheat extension) as the name.
+//
+// Directory format expected:
+//   - Files with .cheat extension
+//   - Directories are ignored
+//   - Non-.cheat files are ignored
 func LoadCheatDir(dir string) ([]AppGroup, error) {
 	files, err := os.ReadDir(dir)
 	if err != nil {
@@ -57,6 +66,13 @@ func LoadCheatDir(dir string) ([]AppGroup, error) {
 	return apps, nil
 }
 
+// ParseCheatFile parses a .cheat file and extracts the app name and shortcuts.
+//
+// File format:
+//   - First non-empty line: app name (derived from filename, but can be overridden)
+//   - Subsequent lines: "shortcut; description" pairs
+//   - Empty lines are skipped
+//   - Lines without exactly one semicolon are skipped
 func ParseCheatFile(path string) (string, []Shortcut, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
