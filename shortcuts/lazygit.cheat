@@ -1,0 +1,106 @@
+# LazyGit Custom Keybindings
+# Format: SHORTCUT;DOCUMENTATION
+# Place this file in: ~/.config/lazygit/keybindings.yml (or use --use-config-file)
+
+# Global
+?;Show help
+q;Quit lazygit
+<esc>;Escape / cancel
+
+# Navigation
+j;Move down
+k;Move up
+<down>;Move down
+<up>;Move up
+<PageDown>;Page down
+<PageUp>;Page up
+g;Go to top
+G;Go to bottom
+<home>;Go to top
+<end>;Go to bottom
+
+# Panels
+<Tab>;Next panel
+<backtab>;Previous panel
+1;Focus status panel
+2;Focus files panel
+3;Focus branches panel
+4;Focus commits panel
+5;Focus stash panel
+h;Toggle panel (left/right)
+
+# Files panel
+<space>;Stage / unstage file
+a;Stage all files
+A;Unstage all files
+d;Delete file (with confirmation)
+D;Delete file (force)
+e;Edit file
+o;Open file in external editor
+i;Ignore file
+c;Commit staged changes
+C;Commit (amend last commit)
+r;Refresh files
+s;Stash changes
+S;Stash (include untracked)
+
+# Commits panel
+<enter>;View commit details / diff
+<space>;Checkout commit
+c;Checkout commit (create branch)
+d;Delete commit (soft reset)
+D;Delete commit (hard reset)
+f;Fixup commit
+F;Fixup commit (and rebase)
+r;Rebase interactively onto this commit
+R;Rename commit
+s;Squash commit
+p;Cherry-pick commit
+t;Tag commit
+<ctrl>+z;Undo last commit action
+
+# Branches / Remotes
+<space>;Checkout branch
+n;New branch
+d;Delete branch
+D;Force delete branch
+m;Merge branch into current
+M;Merge branch (force)
+r;Rebase current branch onto selected
+R;Rebase (interactive)
+f;Fetch
+F;Pull (fast-forward)
+P;Push
+u;Set upstream
+
+# Stash
+<enter>;Apply stash
+<space>;Pop stash
+d;Drop stash
+
+# Main actions
+C;Commit changes
+A;Amend last commit
+P;Push to remote
+p;Pull from remote
+f;Fetch from remote
+F;Force push (with lease)
+m;Merge
+r;Rebase
+l;Open lazygit logs
+
+# Search / Filter
+/;Search
+/;Filter (in current panel)
+
+# Misc
+v;Toggle visual mode
+V;Visual line mode
+x;Execute custom command
+X;Open in terminal
+z;Toggle between panels
+
+# Advanced
+<ctrl>+r;Refresh everything
+<ctrl>+p;Prune branches
+<ctrl>+f;Find commit by hash
