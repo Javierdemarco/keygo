@@ -3,7 +3,7 @@ package app_test
 import (
 	"testing"
 
-	"keigo/internal/app"
+	"github.com/javierdemarco/keygo/internal/app"
 
 	tea "github.com/charmbracelet/bubbletea"
 )

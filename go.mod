@@ -1,4 +1,4 @@
-module keigo
+module github.com/javierdemarco/keygo
 
 go 1.22
 

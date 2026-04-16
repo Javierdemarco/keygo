@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"keigo/internal/app"
+	"github.com/javierdemarco/keygo/internal/app"
 )
 
 // TestParseCheatFile tests parsing of .cheat files.
@@ -23,7 +23,7 @@ j;down
 k;up
 `
 		tmpFile := filepath.Join(tmpDir, "vim.cheat")
-		if err := os.WriteFile(tmpFile, []byte(content), 0644); err != nil {
+		if err := os.WriteFile(tmpFile, []byte(content), 0o644); err != nil {
 			t.Fatalf("failed to write temp file: %v", err)
 		}
 
@@ -57,7 +57,7 @@ k;up
 		// Empty file should return empty app name and no shortcuts
 		tmpDir := t.TempDir()
 		tmpFile := filepath.Join(tmpDir, "empty.cheat")
-		if err := os.WriteFile(tmpFile, []byte(""), 0644); err != nil {
+		if err := os.WriteFile(tmpFile, []byte(""), 0o644); err != nil {
 			t.Fatalf("failed to write temp file: %v", err)
 		}
 
@@ -82,7 +82,7 @@ only_one_part
 j;down
 `
 		tmpFile := filepath.Join(tmpDir, "test.cheat")
-		if err := os.WriteFile(tmpFile, []byte(content), 0644); err != nil {
+		if err := os.WriteFile(tmpFile, []byte(content), 0o644); err != nil {
 			t.Fatalf("failed to write temp file: %v", err)
 		}
 
@@ -103,7 +103,7 @@ j;down
 		tmpDir := t.TempDir()
 		content := "  vim  \n  j  ;  down  \n"
 		tmpFile := filepath.Join(tmpDir, "vim.cheat")
-		if err := os.WriteFile(tmpFile, []byte(content), 0644); err != nil {
+		if err := os.WriteFile(tmpFile, []byte(content), 0o644); err != nil {
 			t.Fatalf("failed to write temp file: %v", err)
 		}
 
@@ -124,11 +124,11 @@ func TestLoadCheatDir(t *testing.T) {
 		// Create multiple .cheat files and verify all are loaded
 		tmpDir := t.TempDir()
 		vimContent := "vim\nj;down\nk;up\n"
-		if err := os.WriteFile(filepath.Join(tmpDir, "vim.cheat"), []byte(vimContent), 0644); err != nil {
+		if err := os.WriteFile(filepath.Join(tmpDir, "vim.cheat"), []byte(vimContent), 0o644); err != nil {
 			t.Fatalf("failed to write vim.cheat: %v", err)
 		}
 		emacsContent := "emacs\nC-n;next\n"
-		if err := os.WriteFile(filepath.Join(tmpDir, "emacs.cheat"), []byte(emacsContent), 0644); err != nil {
+		if err := os.WriteFile(filepath.Join(tmpDir, "emacs.cheat"), []byte(emacsContent), 0o644); err != nil {
 			t.Fatalf("failed to write emacs.cheat: %v", err)
 		}
 
@@ -145,10 +145,10 @@ func TestLoadCheatDir(t *testing.T) {
 		// Subdirectories should be ignored, only .cheat files processed
 		tmpDir := t.TempDir()
 		subDir := filepath.Join(tmpDir, "subdir")
-		if err := os.MkdirAll(subDir, 0755); err != nil {
+		if err := os.MkdirAll(subDir, 0o755); err != nil {
 			t.Fatalf("failed to create subdir: %v", err)
 		}
-		if err := os.WriteFile(filepath.Join(tmpDir, "vim.cheat"), []byte("vim\nj;down\n"), 0644); err != nil {
+		if err := os.WriteFile(filepath.Join(tmpDir, "vim.cheat"), []byte("vim\nj;down\n"), 0o644); err != nil {
 			t.Fatalf("failed to write vim.cheat: %v", err)
 		}
 
@@ -164,10 +164,10 @@ func TestLoadCheatDir(t *testing.T) {
 	t.Run("ignores non-cheat files", func(t *testing.T) {
 		// Only .cheat files should be loaded, other files ignored
 		tmpDir := t.TempDir()
-		if err := os.WriteFile(filepath.Join(tmpDir, "readme.txt"), []byte("readme"), 0644); err != nil {
+		if err := os.WriteFile(filepath.Join(tmpDir, "readme.txt"), []byte("readme"), 0o644); err != nil {
 			t.Fatalf("failed to write readme.txt: %v", err)
 		}
-		if err := os.WriteFile(filepath.Join(tmpDir, "vim.cheat"), []byte("vim\nj;down\n"), 0644); err != nil {
+		if err := os.WriteFile(filepath.Join(tmpDir, "vim.cheat"), []byte("vim\nj;down\n"), 0o644); err != nil {
 			t.Fatalf("failed to write vim.cheat: %v", err)
 		}
 

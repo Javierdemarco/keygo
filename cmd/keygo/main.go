@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"keigo/internal/app"
+	"github.com/javierdemarco/keygo/internal/app"
 
 	tea "github.com/charmbracelet/bubbletea"
 )

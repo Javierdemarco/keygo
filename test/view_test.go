@@ -3,7 +3,7 @@ package app_test
 import (
 	"testing"
 
-	"keigo/internal/app"
+	"github.com/javierdemarco/keygo/internal/app"
 )
 
 // TestModelViewNotInApp tests the View method in Level 1 (app list mode).
