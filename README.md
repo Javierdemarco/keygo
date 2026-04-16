@@ -1,10 +1,10 @@
-# Keigo
+# Keygo
 
 **A lightweight, terminal-based cheat sheet viewer for keyboard shortcuts.**
 
 Built with [Bubble Tea](https://github.com/charmbracelet/bubbletea) — the elegant TUI framework for Go.
 
-![Keigo Demo](https://via.placeholder.com/800x400/1e1e2e/89b4fa?text=Keigo+in+Action) <!-- Replace with a real screenshot later -->
+![Keygo Demo](https://via.placeholder.com/800x400/1e1e2e/89b4fa?text=Keigo+in+Action) <!-- Replace with a real screenshot later -->
 
 ## Features
 
